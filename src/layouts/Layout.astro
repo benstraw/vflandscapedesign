@@ -1,34 +1,98 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import { business } from '../data/business';
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
-  title = 'Valley Forge Landscape Design — Premium Landscape Design, Philadelphia Main Line & Chester County',
-  description = 'Premium landscape design, hardscaping, and lawn care for discerning homeowners in the Philadelphia Main Line and Chester County, PA.',
+  title = `Landscape Design & Hardscaping in Malvern, PA | ${business.name}`,
+  description = 'Landscape design, patios, walkways and garden installation for homeowners in Malvern, Paoli, Wayne and across the Main Line and Chester County. Call (610) 930-3462.',
+  image = '/og.jpg',
 } = Astro.props;
 
-const siteUrl = 'https://vflandscapedesign.com';
-const ogImage = `${siteUrl}/hero.jpg`;
+// Astro.site comes from astro.config.mjs (the www host), so the canonical URL matches the live one.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const siteUrl = `${business.url}/`;
+
+// Structured data: who the business is, where it works and what it does.
+// It describes only facts shown on the page. No street address: this is a
+// service-area business, matching a Google Business Profile with the address hidden.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'HomeAndConstructionBusiness',
+      '@id': `${siteUrl}#business`,
+      name: business.name,
+      description,
+      url: siteUrl,
+      telephone: business.phoneE164,
+      email: business.email,
+      image: new URL('/hero.jpg', Astro.site).href,
+      founder: { '@type': 'Person', name: business.owner },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Malvern',
+        addressRegion: business.region,
+        postalCode: '19355',
+        addressCountry: 'US',
+      },
+      geo: { '@type': 'GeoCoordinates', ...business.geo },
+      areaServed: [
+        ...business.towns.map((town) => ({ '@type': 'City', name: `${town}, ${business.region}` })),
+        ...business.counties.map((county) => ({
+          '@type': 'AdministrativeArea',
+          name: `${county}, ${business.region}`,
+        })),
+      ],
+      knowsAbout: business.services.map((s) => s.name),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Landscaping services',
+        itemListElement: business.services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl,
+      name: business.name,
+      publisher: { '@id': `${siteUrl}#business` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#3D6B4F" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Brick walkway through lush flower beds beside a suburban home" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,8 +100,10 @@ const ogImage = `${siteUrl}/hero.jpg`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="canonical" href={siteUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,8 +112,6 @@ const ogImage = `${siteUrl}/hero.jpg`;
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    <title>{title}</title>
 
     <style is:global>
       html {

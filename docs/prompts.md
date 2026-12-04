@@ -89,3 +89,22 @@ A chronological record of prompts used to build and evolve this project. Add a n
 - `Hero.astro` — updated background image to Unsplash `photo-1706267992405` (brick walkway / lush green yard)
 - `Layout.astro` — updated OG image to same photo, cropped 1200×630 for social sharing; no longer references local `/og-image.jpg`
 - `About.astro` — hero image kept as original `photo-1416879595882` (restored after brief swap)
+
+---
+
+## 2026-12-03 — SEO foundation, local search experiment, case study
+
+**Prompts:**
+> Can you do a full SEO treatment on the site ... look at his head and schema and all the goodies.
+> let's do a hard push into the google local search space
+> make this an official SEO experiment as well. baseline it. and a case study
+> let's get her verified in search console too
+
+**What was changed (branch `seo/foundation`):**
+- `astro.config.mjs` — `site` set to the www host; `@astrojs/sitemap` added
+- `public/robots.txt`, `public/og.jpg` (1200×630) added
+- `src/data/business.ts` — name, phone, email, towns, counties and services in one place
+- `src/layouts/Layout.astro` — canonical and `og:url` fixed to www; new title and description; `HomeAndConstructionBusiness` + `WebSite` JSON-LD; fuller Open Graph tags
+- `About.astro` names Matt McWeeny; `ServiceArea.astro` lists every town in the copy and as a real list; `Footer.astro` carries phone and service area
+- `docs/seo/experiments/2026-12-local-search-foundation.md` (baseline) and `docs/seo/case-study.md` (draft)
+- Search Console domain property added and verified by DNS TXT (2026-12-03)
