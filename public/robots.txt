@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.vflandscapedesign.com/sitemap-index.xml
