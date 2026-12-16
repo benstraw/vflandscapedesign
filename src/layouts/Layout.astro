@@ -40,6 +40,7 @@ const graph: Record<string, unknown>[] = [
     telephone: business.phoneE164,
     email: business.email,
     image: new URL('/hero.jpg', Astro.site).href,
+    logo: new URL('/logo.png', Astro.site).href,
     founder: { '@type': 'Person', name: business.owner },
     address: {
       '@type': 'PostalAddress',
@@ -157,7 +158,7 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   </head>
   <body>
     <Header />
-    <main class="pt-16 lg:pt-28">
+    <main class="pt-20 lg:pt-36">
       <slot />
     </main>
     <Footer />

@@ -121,3 +121,9 @@ A chronological record of prompts used to build and evolve this project. Add a n
 - URLs have no trailing slash (`/plantings`): `trailingSlash: 'never'`, file build format, Vercel `cleanUrls`.
 - Our Work uses the two existing photos until Matt sends project photos; the timeline is a simple fall / winter / spring graphic.
 - Eight questions left as comments on Matt's doc (title, lawn care and irrigation, towns, photos, form fields, timeline graphic, logo, Garden Notes).
+
+## 2026-12-15: Matt's logo
+
+**Prompt:** "i just droped the logo." (then: "add a comment to the doc when it's done.")
+
+**Changed:** Matt's logo (transparent PNG, cropped) is in the header (taller header to fit it) and the footer, which is now light so the dark-green lettering shows. `public/logo.webp` for the page, `public/logo.png` for the `logo` field in the business schema.

@@ -3,34 +3,34 @@ import { business, nav } from '../data/business';
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-white py-12 px-6">
+<footer class="bg-sage/15 text-ink py-12 px-6">
   <div class="max-w-7xl mx-auto grid gap-10 md:grid-cols-3">
     <div>
-      <a href="/" class="font-display text-lg font-bold text-white/90 hover:text-white transition-colors">
-        {business.name}
+      <a href="/" class="inline-block">
+        <img src="/logo.webp" alt={business.name} width="358" height="240" class="h-24 w-auto" loading="lazy" />
       </a>
-      <p class="font-body text-sm text-white/60 mt-3 leading-relaxed">
+      <p class="font-body text-sm text-ink/70 mt-4 leading-relaxed">
         Landscape design, plantings and natural stonework for the Main Line and Chester County, PA.
       </p>
     </div>
 
     <nav aria-label="Footer">
-      <ul class="grid grid-cols-2 gap-3 font-body text-sm text-white/70">
+      <ul class="grid grid-cols-2 gap-3 font-body text-sm text-ink/70">
         {nav.map((link) => (
-          <li><a href={link.href} class="hover:text-white transition-colors">{link.label}</a></li>
+          <li><a href={link.href} class="hover:text-forest transition-colors">{link.label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <div class="font-body text-sm text-white/70 space-y-2">
+    <div class="font-body text-sm text-ink/70 space-y-2">
       <p>
-        Call or text <a href={`tel:${business.phoneE164}`} class="text-white hover:underline">{business.phone}</a>
+        Call or text <a href={`tel:${business.phoneE164}`} class="text-forest font-medium hover:underline">{business.phone}</a>
       </p>
-      <p><a href={`mailto:${business.email}`} class="hover:text-white">{business.email}</a></p>
+      <p><a href={`mailto:${business.email}`} class="hover:text-forest">{business.email}</a></p>
       <p>Serving {business.towns.slice(0, -1).join(', ')} and {business.towns.at(-1)}, PA</p>
     </div>
   </div>
-  <p class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 font-body text-xs text-white/40">
+  <p class="max-w-7xl mx-auto mt-10 pt-6 border-t border-ink/10 font-body text-xs text-ink/50">
     &copy; {year} {business.name}. All rights reserved.
   </p>
 </footer>
