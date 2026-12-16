@@ -1,0 +1,20 @@
+---
+// Top of an inner page: a small label, the page's one H1, and an intro paragraph.
+interface Props {
+  eyebrow?: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="pt-20 pb-12 lg:pt-28 lg:pb-16 px-6 bg-sage/10">
+  <div class="max-w-4xl mx-auto">
+    {eyebrow && (
+      <p class="font-body text-sm font-medium tracking-widest uppercase text-forest mb-4">{eyebrow}</p>
+    )}
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-ink leading-tight mb-8">{title}</h1>
+    <div class="font-body text-lg lg:text-xl text-ink/75 leading-relaxed space-y-4">
+      <slot />
+    </div>
+  </div>
+</section>

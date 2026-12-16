@@ -1,0 +1,116 @@
+---
+import { business, nav } from '../data/business';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href;
+const links = nav.slice(0, -1);
+const cta = nav[nav.length - 1];
+---
+
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-warm-white border-b border-transparent transition-colors duration-300">
+  <!-- Top row: business name and phone -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20 lg:h-24 gap-4">
+    <a href="/" class="shrink-0">
+      <img src="/logo.webp" alt={business.name} width="358" height="240" class="h-16 lg:h-20 w-auto" />
+    </a>
+
+    <div class="flex items-center gap-4">
+      <p class="hidden sm:block font-body text-sm text-ink">
+        Call or text
+        <a href={`tel:${business.phoneE164}`} class="font-medium text-forest hover:underline">{business.phone}</a>
+        <span class="text-ink/30 mx-1" aria-hidden="true">·</span>
+        <a href={`sms:${business.phoneE164}`} class="text-ink/70 hover:text-forest hover:underline">Text us</a>
+      </p>
+
+      <!-- Phone: tap to call -->
+      <a
+        href={`tel:${business.phoneE164}`}
+        class="sm:hidden font-body text-sm font-medium text-forest whitespace-nowrap"
+        aria-label={`Call ${business.phone}`}
+      >
+        {business.phone}
+      </a>
+
+      <!-- Mobile menu button -->
+      <button
+        id="menu-button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+      >
+        <span class="menu-line block w-6 h-0.5 bg-ink transition-transform duration-300"></span>
+        <span class="menu-line block w-6 h-0.5 bg-ink transition-opacity duration-300"></span>
+        <span class="menu-line block w-6 h-0.5 bg-ink transition-transform duration-300"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop navigation -->
+  <nav aria-label="Main" class="hidden lg:block border-t border-ink/10">
+    <ul class="max-w-7xl mx-auto px-8 h-12 flex items-center gap-8 font-body text-sm font-medium text-ink">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={isCurrent(link.href) ? 'page' : undefined}
+            class:list={['hover:text-forest transition-colors', isCurrent(link.href) && 'text-forest']}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="ml-auto">
+        <a href={cta.href} class="px-4 py-2 bg-forest text-white hover:bg-earth transition-colors">
+          {cta.label}
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Mobile navigation -->
+  <nav id="mobile-menu" aria-label="Main" class="hidden lg:hidden bg-warm-white border-t border-ink/10">
+    <ul class="flex flex-col px-6 py-4 gap-4 font-body text-base font-medium text-ink">
+      {links.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={isCurrent(link.href) ? 'page' : undefined}
+            class:list={['block hover:text-forest', isCurrent(link.href) && 'text-forest']}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={cta.href} class="inline-block px-4 py-2 bg-forest text-white">{cta.label}</a>
+      </li>
+      <li class="font-body text-sm text-ink/70">
+        Call or text <a href={`tel:${business.phoneE164}`} class="text-forest">{business.phone}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header?.classList.toggle('border-ink/10', window.scrollY > 10);
+    header?.classList.toggle('border-transparent', window.scrollY <= 10);
+  });
+
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const lines = button?.querySelectorAll<HTMLElement>('.menu-line');
+
+  button?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (lines && lines.length === 3) {
+      lines[0].style.transform = open ? 'translateY(8px) rotate(45deg)' : '';
+      lines[1].style.opacity = open ? '0' : '';
+      lines[2].style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+    }
+  });
+</script>

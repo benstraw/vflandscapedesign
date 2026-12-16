@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/business';
+import { serviceSchema } from '../data/schema';
+
+const description =
+  'Perennial borders, native and pollinator gardens, trees and privacy screening, designed and installed for Main Line and Chester County homes.';
+---
+
+<Layout
+  title="Garden & Perennial Planting, Main Line PA | Valley Forge"
+  description={description}
+  breadcrumb="Plantings"
+  schema={[serviceSchema('Garden planting and installation', description, '/plantings')]}
+>
+  <PageIntro eyebrow="Plantings" title="Garden Planting and Installation">
+    <p>
+      The right plant in the right place is the difference between a garden that thrives and one that struggles. We
+      choose, place and install every plant for its conditions, so it fills in well and holds up for years.
+    </p>
+  </PageIntro>
+  <ServiceList heading="What we plant" items={services.plantings.items} />
+  <CtaBand heading="Ready to plant something that lasts?" />
+</Layout>

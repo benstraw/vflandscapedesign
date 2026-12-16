@@ -1,3 +1,5 @@
 {
-  "framework": "astro"
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false
 }

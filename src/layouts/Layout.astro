@@ -1,75 +1,98 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
-import { business } from '../data/business';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { business, services } from '../data/business';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   image?: string;
+  // Page name for the breadcrumb trail; leave out on the home page.
+  breadcrumb?: string;
+  // Extra JSON-LD nodes for this page (for example a Service).
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const {
-  title = `Landscape Design & Hardscaping in Malvern, PA | ${business.name}`,
-  description = 'Landscape design, patios, walkways and garden installation for homeowners in Malvern, Paoli, Wayne and across the Main Line and Chester County. Call (610) 930-3462.',
-  image = '/og.jpg',
-} = Astro.props;
+const { title, description, image = '/og.jpg', breadcrumb, schema = [], noindex = false } = Astro.props;
 
 // Astro.site comes from astro.config.mjs (the www host), so the canonical URL matches the live one.
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Pages build as files (plantings.html) but are served without the extension (/plantings).
+const pagePath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(pagePath, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
 const siteUrl = `${business.url}/`;
+const businessId = `${siteUrl}#business`;
 
 // Structured data: who the business is, where it works and what it does.
-// It describes only facts shown on the page. No street address: this is a
+// It describes only facts shown on the site. No street address: this is a
 // service-area business, matching a Google Business Profile with the address hidden.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${siteUrl}#business`,
-      name: business.name,
-      description,
-      url: siteUrl,
-      telephone: business.phoneE164,
-      email: business.email,
-      image: new URL('/hero.jpg', Astro.site).href,
-      founder: { '@type': 'Person', name: business.owner },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Malvern',
-        addressRegion: business.region,
-        postalCode: '19355',
-        addressCountry: 'US',
-      },
-      geo: { '@type': 'GeoCoordinates', ...business.geo },
-      areaServed: [
-        ...business.towns.map((town) => ({ '@type': 'City', name: `${town}, ${business.region}` })),
-        ...business.counties.map((county) => ({
-          '@type': 'AdministrativeArea',
-          name: `${county}, ${business.region}`,
-        })),
-      ],
-      knowsAbout: business.services.map((s) => s.name),
-      hasOfferCatalog: {
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': businessId,
+    name: business.name,
+    description:
+      'Landscape design, plantings and natural stonework for Main Line and Chester County homes.',
+    url: siteUrl,
+    telephone: business.phoneE164,
+    email: business.email,
+    image: new URL('/hero.jpg', Astro.site).href,
+    logo: new URL('/logo.png', Astro.site).href,
+    founder: { '@type': 'Person', name: business.owner },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Malvern',
+      addressRegion: business.region,
+      postalCode: '19355',
+      addressCountry: 'US',
+    },
+    geo: { '@type': 'GeoCoordinates', ...business.geo },
+    areaServed: [
+      ...business.towns.map((town) => ({ '@type': 'City', name: `${town}, ${business.region}` })),
+      ...business.counties.map((county) => ({
+        '@type': 'AdministrativeArea',
+        name: `${county}, ${business.region}`,
+      })),
+    ],
+    knowsAbout: Object.values(services).map((s) => s.name),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Landscape design services',
+      itemListElement: Object.values(services).map((group) => ({
         '@type': 'OfferCatalog',
-        name: 'Landscaping services',
-        itemListElement: business.services.map((s) => ({
+        name: group.name,
+        itemListElement: group.items.map((item) => ({
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.name, description: s.description },
+          itemOffered: { '@type': 'Service', name: item.name, description: item.description },
         })),
-      },
+      })),
     },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}#website`,
-      url: siteUrl,
-      name: business.name,
-      publisher: { '@id': `${siteUrl}#business` },
-    },
-  ],
-};
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}#website`,
+    url: siteUrl,
+    name: business.name,
+    publisher: { '@id': businessId },
+  },
+  ...(breadcrumb
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+            { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
+          ],
+        },
+      ]
+    : []),
+  ...schema,
+];
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>
@@ -79,7 +102,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#3D6B4F" />
 
     <!-- Open Graph -->
@@ -134,7 +157,11 @@ const jsonLd = {
     </style>
   </head>
   <body>
-    <slot />
+    <Header />
+    <main class="pt-20 lg:pt-36">
+      <slot />
+    </main>
+    <Footer />
     <Analytics />
     <SpeedInsights />
   </body>

@@ -1,0 +1,19 @@
+---
+import { business } from '../data/business';
+interface Props {
+  heading?: string;
+}
+const { heading = 'Every design starts with a site walk.' } = Astro.props;
+---
+
+<section class="py-20 px-6 bg-forest text-white">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="font-display text-3xl lg:text-4xl font-bold mb-6">{heading}</h2>
+    <p class="font-body text-lg text-white/85 mb-10">
+      Call or text <a href={`tel:${business.phoneE164}`} class="underline hover:no-underline">{business.phone}</a>, or book online.
+    </p>
+    <a href="/book-a-consultation" class="inline-block bg-white text-forest font-body font-medium px-8 py-4 hover:bg-earth hover:text-white transition-colors">
+      Book a Consultation
+    </a>
+  </div>
+</section>

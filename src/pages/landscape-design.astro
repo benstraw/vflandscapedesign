@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/business';
+import { serviceSchema } from '../data/schema';
+
+const description =
+  'Landscape design for the Main Line and West Chester: master plans, planting design, stonework and garden renovation. Every project starts with a site walk.';
+---
+
+<Layout
+  title="Main Line Landscape Designer | Valley Forge"
+  description={description}
+  breadcrumb="Landscape Design"
+  schema={[serviceSchema('Landscape design', description, '/landscape-design')]}
+>
+  <PageIntro eyebrow="Landscape Design" title="Landscape Design on the Main Line">
+    <p>
+      Great landscaping is calm and intentional, even when it's full of life. We plan the plantings, stone and paths
+      together, so every part supports the others.
+    </p>
+  </PageIntro>
+  <ServiceList heading="What a design includes" items={services.design.items} />
+  <CtaBand heading="Every design starts with a site walk." />
+</Layout>

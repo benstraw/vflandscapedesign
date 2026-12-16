@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const principles = [
+  {
+    name: 'Ecologically supportive',
+    description:
+      'We plant natives and regionally adapted species, build healthy soil, and keep rainwater on the property where it can soak in. Your garden becomes habitat for pollinators and birds.',
+  },
+  {
+    name: 'Low maintenance by design',
+    description:
+      'Plants matched to their site need less water, less feeding and less fuss. We plant densely enough to shade out weeds, so beds need fewer hours of care each season.',
+  },
+  {
+    name: 'Abundance, with restraint',
+    description:
+      'Our gardens feel full and generous, but never busy. We repeat a considered palette of plants and materials, so the eye can rest.',
+  },
+  {
+    name: 'Precision and discretion',
+    description:
+      "We treat your home with the care of a trusted partner: careful crews, clean job sites and clear communication. After every visit, you get Garden Notes on what we did and what's coming next.",
+  },
+];
+---
+
+<Layout
+  title="Native, Low-Maintenance Garden Design | Valley Forge"
+  description="Native, low-maintenance landscape design that supports pollinators and gets easier to care for each year. Abundance, with restraint."
+  breadcrumb="Our Philosophy"
+>
+  <PageIntro eyebrow="Our Philosophy" title="How We Design">
+    <p>
+      We believe a beautiful landscape should also be a healthy one, and that it should get easier to care for over
+      time, not harder.
+    </p>
+  </PageIntro>
+  <ServiceList heading="What guides every project" items={principles} />
+  <CtaBand />
+</Layout>

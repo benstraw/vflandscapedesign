@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const steps = [
+  { name: 'Free Consultation', description: 'Walk your property with our designer and discuss your vision for the space.' },
+  { name: 'Design Plan', description: 'We begin bringing your vision to life, developing a detailed plan and refining it with you.' },
+  { name: 'Proposal', description: 'A clear, itemized proposal with no surprises.' },
+  { name: 'Installation', description: "Our crew builds and plants to the plan, and we're on-site throughout." },
+  { name: 'Garden Notes', description: 'After every visit, a short written note on what we did and what to watch.' },
+  { name: 'Seasonal Care', description: 'Optional visits that keep the garden on track as it matures.' },
+];
+
+const seasons = [
+  { season: 'Fall', work: 'Cleanups and planting' },
+  { season: 'Winter', work: 'Design', highlight: 'Book by February 15' },
+  { season: 'Spring', work: 'Building' },
+];
+---
+
+<Layout
+  title="Landscape Design Portfolio, Main Line PA | Valley Forge"
+  description="Gardens and stonework by Valley Forge Landscape Design across the Main Line and Chester County, and how we take a project from site walk to finish."
+  breadcrumb="Our Work"
+>
+  <PageIntro eyebrow="Portfolio" title="Our Work">
+    <p>Gardens and stonework across the Main Line and Chester County, and how we take a project from site walk to finish.</p>
+  </PageIntro>
+
+  <!-- Gallery: add projects here as photos arrive (before-and-after, two or three details, a caption naming the town) -->
+  <section class="py-20 lg:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl lg:text-4xl font-bold text-ink mb-4">Gallery</h2>
+      <p class="font-body text-base text-ink/70 mb-10">More projects coming soon: plantings, stonework and full designs.</p>
+      <div class="grid gap-8 md:grid-cols-2">
+        <figure>
+          <img src="/hero.jpg" alt="Brick walkway through lush flower beds beside a home" class="w-full h-80 object-cover" loading="lazy" />
+          <figcaption class="font-body text-sm text-ink/70 mt-3">A brick walkway framed by layered flower beds.</figcaption>
+        </figure>
+        <figure>
+          <img src="/about.jpg" alt="Natural stone path and retaining wall with planted garden beds" class="w-full h-80 object-cover object-center" loading="lazy" />
+          <figcaption class="font-body text-sm text-ink/70 mt-3">A natural stone path and retaining wall with planted beds.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 lg:py-28 px-6 bg-sage/10">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl lg:text-4xl font-bold text-ink mb-12">Our Process</h2>
+      <ol class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        {steps.map((step, i) => (
+          <li class="border-t border-ink/15 pt-6">
+            <p class="font-display text-3xl font-bold text-forest mb-2" aria-hidden="true">{i + 1}</p>
+            <h3 class="font-display text-xl font-bold text-ink mb-2">{step.name}</h3>
+            <p class="font-body text-base text-ink/70 leading-relaxed">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-20 lg:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl lg:text-4xl font-bold text-ink mb-6">Plan a Season Ahead</h2>
+      <p class="font-body text-lg text-ink/75 leading-relaxed max-w-3xl mb-12">
+        The best gardens are planned a season ahead. Fall is for cleanups and planting, winter for design, and spring
+        for building. Book your design consultation by February 15 to reserve a spring installation date.
+      </p>
+      <ol class="grid gap-4 md:grid-cols-3" aria-label="The garden year">
+        {seasons.map((s) => (
+          <li class:list={['p-8', s.highlight ? 'bg-forest text-white' : 'bg-sage/15 text-ink']}>
+            <p class="font-display text-2xl font-bold mb-2">{s.season}</p>
+            <p class:list={['font-body text-base', s.highlight ? 'text-white/85' : 'text-ink/70']}>{s.work}</p>
+            {s.highlight && <p class="font-body text-sm font-medium mt-4 uppercase tracking-widest">{s.highlight}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand heading="Book by February 15 for a spring installation." />
+</Layout>

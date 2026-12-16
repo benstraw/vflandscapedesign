@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceList from '../components/ServiceList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/business';
+import { serviceSchema } from '../data/schema';
+
+const description =
+  'Natural stone walls, bluestone patios, walkways and steps, built to last in Chester County and on the Main Line.';
+---
+
+<Layout
+  title="Stone Walls & Patios, Chester County | Valley Forge"
+  description={description}
+  breadcrumb="Stonework"
+  schema={[serviceSchema('Natural stonework', description, '/stonework')]}
+>
+  <PageIntro eyebrow="Stonework" title="Natural Stone Walls, Patios and Walkways">
+    <p>
+      Good stonework is mostly what you don't see: the base, the grading and the drainage beneath it. We set every
+      stone to stay level and tight, using regional stone that looks at home in Chester County.
+    </p>
+  </PageIntro>
+  <ServiceList heading="What we build" items={services.stonework.items} />
+  <CtaBand heading="Let's talk about your patio, wall or walkway." />
+</Layout>
