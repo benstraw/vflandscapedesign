@@ -1,0 +1,22 @@
+---
+// A page's list of services: an H2 for the section and an H3 for each item.
+interface Props {
+  heading: string;
+  items: readonly { name: string; description: string }[];
+}
+const { heading, items } = Astro.props;
+---
+
+<section class="py-20 lg:py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="font-display text-3xl lg:text-4xl font-bold text-ink mb-12">{heading}</h2>
+    <ul class="grid gap-x-16 gap-y-12 md:grid-cols-2">
+      {items.map((item) => (
+        <li class="border-t border-ink/10 pt-6">
+          <h3 class="font-display text-xl font-bold text-ink mb-3">{item.name}</h3>
+          <p class="font-body text-base text-ink/70 leading-relaxed">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

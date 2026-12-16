@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ConsultationForm from '../components/ConsultationForm.astro';
+import { business } from '../data/business';
+---
+
+<Layout
+  title="Book a Landscape Design Consultation | Valley Forge"
+  description="Book a landscape design consultation on the Main Line or in Chester County. Call or text 610-930-3462, or request a site walk online."
+  breadcrumb="Book a Consultation"
+>
+  <PageIntro eyebrow="Free Consultation" title="Book a Landscape Design Consultation">
+    <p>
+      Every design starts with a site walk. Walk your property with our designer and talk through your vision for the
+      space. We typically respond within one business day.
+    </p>
+  </PageIntro>
+
+  <section class="py-20 lg:py-28 px-6">
+    <div class="max-w-6xl mx-auto grid gap-16 lg:grid-cols-[1fr_2fr]">
+      <div class="font-body text-base text-ink/75 space-y-6">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-ink mb-2">Call or text</h2>
+          <p><a href={`tel:${business.phoneE164}`} class="text-forest text-lg font-medium hover:underline">{business.phone}</a></p>
+          <p><a href={`sms:${business.phoneE164}`} class="hover:text-forest hover:underline">Send a text</a></p>
+        </div>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-ink mb-2">Email</h2>
+          <p><a href={`mailto:${business.email}`} class="text-forest hover:underline">{business.email}</a></p>
+        </div>
+        <p class="text-sm text-ink/60">
+          Planning for spring? Book by February 15 to reserve an installation date.
+        </p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold text-ink mb-6">Request a site walk</h2>
+        <ConsultationForm />
+      </div>
+    </div>
+  </section>
+</Layout>

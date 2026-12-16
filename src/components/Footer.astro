@@ -1,38 +1,36 @@
 ---
-const year = 2026;
+import { business, nav } from '../data/business';
+const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-white py-8 px-6">
-  <div class="max-w-7xl mx-auto">
-    <!-- Desktop: single row -->
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <!-- Logo -->
-      <a
-        href="#"
-        class="font-display text-base font-bold text-white/90 hover:text-white transition-colors"
-      >
-        Valley Forge Landscape Design
+<footer class="bg-ink text-white py-12 px-6">
+  <div class="max-w-7xl mx-auto grid gap-10 md:grid-cols-3">
+    <div>
+      <a href="/" class="font-display text-lg font-bold text-white/90 hover:text-white transition-colors">
+        {business.name}
       </a>
-
-      <!-- Nav links -->
-      <ul class="flex items-center gap-6 font-body text-sm text-white/60">
-        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
-        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
-        <li><a href="#service-area" class="hover:text-white transition-colors">Service Area</a></li>
-        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
-      </ul>
-
-      <!-- Contact: name, phone and area match the Google Business Profile -->
-      <p class="font-body text-sm text-white/60 text-center">
-        <a href="tel:+16109303462" class="hover:text-white transition-colors">(610) 930-3462</a>
-        <span aria-hidden="true"> · </span>
-        Serving Malvern, the Main Line &amp; Chester County, PA
-      </p>
-
-      <!-- Copyright -->
-      <p class="font-body text-sm text-white/40">
-        &copy; {year} Valley Forge Landscape Design. All rights reserved.
+      <p class="font-body text-sm text-white/60 mt-3 leading-relaxed">
+        Landscape design, plantings and natural stonework for the Main Line and Chester County, PA.
       </p>
     </div>
+
+    <nav aria-label="Footer">
+      <ul class="grid grid-cols-2 gap-3 font-body text-sm text-white/70">
+        {nav.map((link) => (
+          <li><a href={link.href} class="hover:text-white transition-colors">{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="font-body text-sm text-white/70 space-y-2">
+      <p>
+        Call or text <a href={`tel:${business.phoneE164}`} class="text-white hover:underline">{business.phone}</a>
+      </p>
+      <p><a href={`mailto:${business.email}`} class="hover:text-white">{business.email}</a></p>
+      <p>Serving {business.towns.slice(0, -1).join(', ')} and {business.towns.at(-1)}, PA</p>
+    </div>
   </div>
+  <p class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 font-body text-xs text-white/40">
+    &copy; {year} {business.name}. All rights reserved.
+  </p>
 </footer>

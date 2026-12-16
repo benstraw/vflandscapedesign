@@ -108,3 +108,16 @@ A chronological record of prompts used to build and evolve this project. Add a n
 - `About.astro` names Matt McWeeny; `ServiceArea.astro` lists every town in the copy and as a real list; `Footer.astro` carries phone and service area
 - `docs/seo/experiments/2026-12-local-search-foundation.md` (baseline) and `docs/seo/case-study.md` (draft)
 - Search Console domain property added and verified by DNS TXT (2026-12-03)
+
+## 2026-12-15: Multi-page site from Matt's "VFLD Website Map"
+
+**Prompt:** "pull the repo and build here. go ahead and do this in a branch. can you make comments on his doc? if you can just ask the questions on the doc with @ his name"
+
+**Changed:**
+- Rebuilt the single page as seven pages from Matt's doc: Home, Landscape Design, Plantings, Stonework, Our Philosophy, Our Work, Book a Consultation, plus a noindex 404.
+- New header: "Call or text 610-930-3462" with call and text links, six-item nav with Book a Consultation as a button.
+- Titles and meta descriptions use Matt's SEO checklist verbatim; one H1 per page.
+- Schema: the business node now lists his three service groups; inner pages add BreadcrumbList, and the three service pages add a Service node.
+- URLs have no trailing slash (`/plantings`): `trailingSlash: 'never'`, file build format, Vercel `cleanUrls`.
+- Our Work uses the two existing photos until Matt sends project photos; the timeline is a simple fall / winter / spring graphic.
+- Eight questions left as comments on Matt's doc (title, lawn care and irrigation, towns, photos, form fields, timeline graphic, logo, Garden Notes).
